@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OTRO JOSH · DJ sets para tu evento</title>
 <meta name="description" content="DJ sets para cumpleaños, fiestas privadas, rooftops y bares en CDMX. Sonido, luces, láser y humo incluidos. Cotiza por Instagram.">
-<meta name="theme-color" content="#050608">
+<meta name="theme-color" content="#0A0605">
 <link rel="canonical" href="https://jfstudio-mx.github.io/otrojosh/dj/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="OTRO JOSH · DJ sets para tu evento">
@@ -15,16 +15,17 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050608'/%3E%3Cpolygon points='4,20 11,4 28,9 21,28' fill='none' stroke='%23ECEEF1' stroke-width='2'/%3E%3Ccircle cx='11' cy='4' r='2.6' fill='%23E8392F'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0605'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23FF6B1A' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23FF6B1A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="../assets/eventos/set-poster.jpg">
 <style>
 :root{
-  --bg:#050608; --ink:#ECEEF1; --dim:#9BA1AA; --mute:#646A73; --soft:#C9CDD3;
-  --line:rgba(236,238,241,.11); --line2:rgba(236,238,241,.24); --red:#E8392F;
-  --gut:clamp(18px,4vw,52px);
+  --bg:#0A0605; --bg2:#120A07; --card:#150C08; --ink:#F6EFE9; --soft:#D9CEC6; --dim:#A3958B; --mute:#6E625A;
+  --line:rgba(246,239,233,.10); --line2:rgba(246,239,233,.22);
+  --or:#FF6B1A; --or2:#FFA552; --or3:#FFD3A8; --ord:#2A1006;
+  --gut:clamp(18px,4vw,56px);
   --f-d:"Anybody","Arial Black",sans-serif;
   --f-t:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-m:"Geist Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
@@ -36,164 +37,344 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-t
 img,video{display:block;max-width:100%;height:auto}
 figure{margin:0}
 a{color:inherit}
+::selection{background:var(--or);color:#160700}
 .wrap{width:min(1240px,calc(100% - 2*var(--gut)));margin:0 auto}
-.meta{font:500 11.5px/1.4 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.lab{display:flex;align-items:center;gap:10px;margin:0 0 16px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 14px rgba(232,57,47,.75);flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 20px;border:1px solid var(--line2);border-radius:999px;
-  font:500 12px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:transparent;transition:border-color .2s,background .2s}
-.btn:hover{border-color:var(--ink)}
-.btn--on{background:var(--ink);border-color:var(--ink);color:#050608}
-.btn svg{width:16px;height:16px}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.h1{margin:0;font:900 clamp(42px,6.4vw,98px)/.88 var(--f-d);font-stretch:125%;text-transform:uppercase;letter-spacing:-.015em;text-wrap:balance}
-.h2{margin:12px 0 0;font:900 clamp(34px,5.4vw,76px)/.9 var(--f-d);font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
-.sub{margin:22px 0 0;color:var(--soft);max-width:48ch;font-size:clamp(16px,1.4vw,18px)}
+.meta{font:500 11.5px/1.4 var(--f-m);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.or{color:var(--or)}
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* etiqueta de sección */
+.tag{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:7px 14px 7px 10px;border:1px solid rgba(255,107,26,.38);border-radius:999px;background:rgba(255,107,26,.08);color:var(--or2)}
+.tag .ico{width:16px;height:16px;color:var(--or)}
+.tag .meta{color:var(--or2)}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border:1px solid var(--line2);border-radius:999px;
+  font:600 12px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:rgba(10,6,5,.35);
+  transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.btn:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn .ico{width:18px;height:18px}
+.btn--or{background:var(--or);border-color:var(--or);color:#1A0800;box-shadow:0 10px 34px rgba(255,107,26,.35)}
+.btn--or:hover{background:var(--or2);border-color:var(--or2);box-shadow:0 14px 44px rgba(255,107,26,.5)}
+.btn--dk{background:#140702;border-color:#140702;color:var(--ink)}
+.btn--dk:hover{border-color:#140702;background:#2A1006}
+.btn--ln{border-color:rgba(26,8,0,.35);color:#1A0800;background:transparent}
+.btn--ln:hover{border-color:#1A0800}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+.h1{margin:0;font:900 clamp(46px,7vw,112px)/.86 var(--f-d);font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;text-wrap:balance}
+.h1 em,.h2 em{font-style:italic;font-weight:900;color:var(--or)}
+.h2{margin:0;font:900 clamp(36px,5.4vw,80px)/.9 var(--f-d);font-stretch:125%;text-transform:uppercase;letter-spacing:-.015em;text-wrap:balance}
+.lead{margin:22px 0 0;color:var(--soft);max-width:46ch;font-size:clamp(16px,1.35vw,19px)}
 
 /* nav */
 .nav{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(18px + env(safe-area-inset-top)) 0 0}
 .nav .wrap{display:flex;justify-content:space-between;align-items:center}
-.logo{font:900 17px/1 var(--f-d);font-stretch:125%;text-decoration:none;letter-spacing:.01em}
-.nav a.meta{text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;font:900 17px/1 var(--f-d);font-stretch:125%;text-decoration:none}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--or);box-shadow:0 0 16px var(--or)}
+.nav__c{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border:1px solid var(--line2);border-radius:999px;text-decoration:none;font:600 11px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase}
+.nav__c:hover{border-color:var(--or);color:var(--or2)}
+.nav__c .ico{width:15px;height:15px}
 
-/* hero */
-.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;gap:clamp(28px,5vw,80px);
-  padding:calc(96px + env(safe-area-inset-top)) var(--gut) 72px;max-width:calc(1240px + 2*var(--gut));margin:0 auto}
-.hero__v{position:relative;justify-self:end;width:min(100%,420px)}
-.hero__v video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;background:#0B0D10}
-.hero__v figcaption{margin-top:12px}
-@media (max-width:860px){
-  .hero{grid-template-columns:1fr;min-height:0;padding-top:calc(84px + env(safe-area-inset-top));gap:36px}
-  .hero__v{justify-self:stretch;width:100%}
-  .hero__v video{aspect-ratio:4/5}
+/* HERO */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:min(1100px,120vw);height:min(1100px,120vw);z-index:-2;
+  background:radial-gradient(closest-side,rgba(255,107,26,.38),rgba(255,107,26,.10) 55%,transparent 72%)}
+.hero::after{content:"";position:absolute;inset:auto auto -30% -20%;width:900px;height:900px;z-index:-2;
+  background:radial-gradient(closest-side,rgba(255,61,0,.16),transparent 70%)}
+.grano{position:absolute;inset:0;z-index:-1;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero__in{display:grid;grid-template-columns:minmax(0,6.2fr) minmax(0,5.8fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:min(100svh,980px);
+  padding:calc(110px + env(safe-area-inset-top)) 0 90px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;padding:0;list-style:none}
+.chips li{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 11px;border-radius:999px;background:rgba(246,239,233,.05);border:1px solid var(--line);font:500 11px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.chips .ico{width:16px;height:16px;color:var(--or)}
+
+.tri{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);align-items:center}
+.tri figure{position:relative;border-radius:18px;overflow:hidden;background:#1A0E09;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,165,82,.16)}
+.tri figure:nth-of-type(1){transform:translateY(34px) rotate(-3deg)}
+.tri figure:nth-of-type(2){transform:translateY(-26px);box-shadow:0 40px 90px rgba(255,107,26,.32),0 0 0 2px var(--or)}
+.tri figure:nth-of-type(3){transform:translateY(48px) rotate(3deg)}
+.tri video{width:100%;aspect-ratio:9/16;object-fit:cover}
+.tri figcaption{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:7px;font:600 10px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.vivo{width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(255,107,26,.25);flex:none}
+.js:not(.reduce) .vivo{animation:pulso 1.6s ease-in-out infinite}
+@keyframes pulso{50%{box-shadow:0 0 0 7px rgba(255,107,26,0)}}
+.sello{position:absolute;right:-8px;top:-30px;z-index:2;width:118px;height:118px;border-radius:50%;background:var(--or);color:#1A0800;display:grid;place-items:center;text-align:center;
+  font:900 15px/.95 var(--f-d);font-stretch:125%;text-transform:uppercase;transform:rotate(10deg);box-shadow:0 16px 40px rgba(255,107,26,.45)}
+.sello b{display:block;font-size:34px;line-height:.85}
+@media (max-width:900px){
+  .hero__in{grid-template-columns:1fr;min-height:0;padding-top:calc(92px + env(safe-area-inset-top));padding-bottom:70px;gap:54px}
+  .tri{margin:0 -4px}
+  .sello{width:96px;height:96px;font-size:12px;top:-40px;right:0}.sello b{font-size:27px}
 }
 
+/* cinta */
+.cinta{position:relative;z-index:2;background:var(--or);color:#1A0800;overflow:hidden;transform:rotate(-1.6deg);margin:-14px -20px 0;box-shadow:0 18px 50px rgba(255,107,26,.25)}
+.cinta__t{display:flex;width:max-content;padding:18px 0}
+.js:not(.reduce) .cinta__t{animation:cinta 28s linear infinite}
+.cinta span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font:900 clamp(22px,2.6vw,34px)/1 var(--f-d);font-stretch:125%;text-transform:uppercase;white-space:nowrap}
+.cinta .ico{width:26px;height:26px;stroke-width:2.2}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
 /* secciones */
-.sec{padding:clamp(80px,11vw,150px) 0;border-top:1px solid var(--line)}
-.num{display:flex;align-items:flex-end;gap:18px;margin-top:40px}
-.num b{font:900 clamp(64px,9vw,132px)/.78 var(--f-d);font-stretch:125%;letter-spacing:-.02em}
-.num .meta{line-height:1.6}
-.exp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:end}
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);margin-top:clamp(48px,6vw,84px)}
-.gal figure{margin:0}
-.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;background:#0B0D10}
-.gal figcaption{margin-top:10px}
-@media (max-width:860px){.exp{grid-template-columns:1fr}}
-@media (max-width:620px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec{position:relative;padding:clamp(88px,11vw,160px) 0}
+.sec--alt{background:var(--bg2)}
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(44px,6vw,80px)}
+.head .lead{margin:0}
+@media (max-width:860px){.head{grid-template-columns:1fr}}
 
-.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,96px)}
-.lst{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
-.lst li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
-.lst b{font:800 clamp(19px,2vw,26px)/1.12 var(--f-d);font-stretch:112%;text-transform:uppercase}
-.lst small{display:block;margin-top:6px;color:var(--dim);font-size:14.5px}
-@media (max-width:860px){.dos{grid-template-columns:1fr}}
-@media (max-width:520px){.lst li{grid-template-columns:76px minmax(0,1fr)}}
+/* cifras */
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.cifra{position:relative;padding:26px 24px 24px;border-radius:20px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.cifra::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,107,26,.22),transparent)}
+.cifra .ico{width:30px;height:30px;color:var(--or)}
+.cifra b{display:block;margin:26px 0 8px;font:900 clamp(44px,5vw,72px)/.85 var(--f-d);font-stretch:125%;letter-spacing:-.02em}
+.cifra b small{font-size:.42em;letter-spacing:0;margin-left:4px;color:var(--or2)}
+.cifra p{margin:0;color:var(--dim);font-size:14.5px;line-height:1.4}
+.cifra--or{background:var(--or);border-color:var(--or);color:#1A0800}
+.cifra--or .ico,.cifra--or b small{color:#1A0800}
+.cifra--or p{color:#4A1C04}
+.cifra--or::after{display:none}
+@media (max-width:860px){.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.cifra{padding:20px 16px}.cifra b{font-size:clamp(30px,10vw,44px);margin-top:20px}}
 
-/* cierre */
-.fin{text-align:left}
-.fin .h1{max-width:12ch}
-footer{border-top:1px solid var(--line);padding:40px 0 calc(40px + env(safe-area-inset-bottom))}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}
+/* galería bento */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,230px);gap:clamp(10px,1.4vw,18px);margin-top:clamp(18px,2vw,26px)}
+.bento figure{position:relative;border-radius:20px;overflow:hidden;background:#1A0E09}
+.bento img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.bento figure:hover img{transform:scale(1.04)}
+.bento figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,6,5,.78))}
+.bento figcaption{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;display:flex;align-items:center;gap:8px;font:600 11px/1.2 var(--f-m);letter-spacing:.12em;text-transform:uppercase}
+.bento figcaption .ico{width:16px;height:16px;color:var(--or)}
+.b1{grid-column:span 5;grid-row:span 2}.b2{grid-column:span 4}.b3{grid-column:span 3;grid-row:span 2}.b4{grid-column:span 4}
+.cita{margin-top:clamp(10px,1.4vw,18px);display:flex;align-items:center;gap:22px;padding:26px 30px;border-radius:20px;background:linear-gradient(110deg,#2A1006,#160904);border:1px solid rgba(255,107,26,.25)}
+.cita .ico{width:40px;height:40px;color:var(--or)}
+.cita p{margin:0;font:800 clamp(20px,2.2vw,30px)/1.1 var(--f-d);font-stretch:112%;text-transform:uppercase}
+@media (max-width:760px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:180px}
+  .b1{grid-column:span 2;grid-row:span 2}.b2,.b4{grid-column:span 1}.b3{grid-column:span 2;grid-row:span 1}
+  .b3{order:1}
+  .cita{padding:22px}
+}
+
+/* equipo */
+.eq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.item{position:relative;padding:28px 26px;border-radius:20px;background:var(--card);border:1px solid var(--line);transition:border-color .3s,transform .3s,background .3s}
+.item:hover{border-color:rgba(255,107,26,.55);transform:translateY(-4px);background:#1B0F0A}
+.item__i{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:rgba(255,107,26,.12);border:1px solid rgba(255,107,26,.3);color:var(--or)}
+.item__i .ico{width:34px;height:34px;stroke-width:1.5}
+.item .meta{display:block;margin:24px 0 8px}
+.item h3{margin:0;font:800 clamp(21px,2vw,27px)/1.05 var(--f-d);font-stretch:112%;text-transform:uppercase}
+.item p{margin:10px 0 0;color:var(--dim);font-size:15px;line-height:1.45}
+.item--top{grid-column:span 3;display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;background:linear-gradient(120deg,#2A1006,var(--card) 70%);border-color:rgba(255,107,26,.3)}
+.item--top .meta{margin-top:0}
+@media (max-width:1080px){.eq{grid-template-columns:repeat(2,minmax(0,1fr))}.item--top{grid-column:span 2}.eq .item:last-child{grid-column:span 2}}
+@media (max-width:520px){.eq{grid-template-columns:1fr}.eq .item:last-child{grid-column:span 1}.item--top{grid-column:span 1;grid-template-columns:1fr;gap:0}.item--top .meta{margin-top:24px}}
+
+/* pasos */
+.pasos{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.paso{position:relative;padding:30px 26px 28px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.paso__n{position:absolute;right:22px;top:18px;font:900 64px/1 var(--f-d);font-stretch:125%;color:rgba(255,107,26,.18)}
+.paso .ico{width:34px;height:34px;color:var(--or)}
+.paso h3{margin:26px 0 8px;font:800 24px/1.05 var(--f-d);font-stretch:112%;text-transform:uppercase}
+.paso p{margin:0;color:var(--dim);font-size:15px;line-height:1.45}
+.paso:not(:last-child)::after{content:"";position:absolute;top:50%;right:calc(-1 * clamp(10px,1.4vw,18px));width:clamp(10px,1.4vw,18px);height:2px;background:var(--or)}
+@media (max-width:860px){.pasos{grid-template-columns:1fr}.paso:not(:last-child)::after{top:auto;bottom:calc(-1 * clamp(10px,1.4vw,18px));right:auto;left:44px;width:2px;height:clamp(10px,1.4vw,18px)}}
+
+/* cierre naranja */
+.fin{position:relative;overflow:hidden;border-radius:32px;padding:clamp(36px,6vw,88px);background:var(--or);color:#1A0800;isolation:isolate}
+.fin::before{content:"";position:absolute;right:-120px;bottom:-160px;width:560px;height:560px;border-radius:50%;z-index:-1;border:2px solid rgba(26,8,0,.18);box-shadow:0 0 0 60px rgba(26,8,0,.05),0 0 0 140px rgba(26,8,0,.04)}
+.fin .meta{color:#4A1C04}
+.fin .h1{max-width:11ch;margin-top:14px}
+.fin .h1 em{color:#fff}
+.datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:40px 0 0;padding:0;list-style:none}
+.datos li{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:16px;background:rgba(26,8,0,.1);font:700 15px/1.2 var(--f-t)}
+.datos .ico{width:22px;height:22px}
+@media (max-width:860px){.datos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.datos{grid-template-columns:1fr}}
+@media (max-width:520px){.fin .h1{font-size:clamp(34px,10.5vw,46px)}.fin{border-radius:24px}}
+
+footer{padding:44px 0 calc(44px + env(safe-area-inset-bottom))}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px}
 .foot a{text-decoration:none}
-.foot a:hover{color:var(--ink)}
+.foot a:hover{color:var(--or2)}
 
 /* barra fija en cel */
-.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;display:none;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;pointer-events:none}
-.bar .btn{width:100%;height:52px;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;display:none;opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s;pointer-events:none}
+.bar .btn{width:100%;height:56px}
 .bar.on{opacity:1;transform:none;pointer-events:auto}
-@media (max-width:860px){.bar{display:block}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+@media (max-width:860px){.bar{display:block}footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}}
 
-/* aparecer */
-.js .rv{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-html.reduce .rv{opacity:1!important;transform:none!important;transition:none}
+/* aparecer (los videos del inicio conservan su giro) */
+.js .rv{opacity:0;transition:opacity .9s ease}
+.js .rv:not(.tri figure){transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1}
+.js .rv.in:not(.tri figure){transform:none}
+html.reduce .rv{opacity:1!important;transition:none}
+html.reduce .rv:not(.tri figure){transform:none!important}
 html.reduce .bar{transition:none}
 </style>
 <script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches&&!/mov=1/.test(location.hash))document.documentElement.classList.add("reduce");</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8Z"/></symbol>
-  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-ctrl" viewBox="0 0 24 24"><rect x="2" y="6.5" width="20" height="11" rx="2.5"/><circle cx="7" cy="12" r="2.8"/><circle cx="17" cy="12" r="2.8"/><path d="M12 9v6M10.6 10h2.8"/></symbol>
+  <symbol id="i-bocina" viewBox="0 0 24 24"><rect x="7.5" y="2" width="9" height="20" rx="2.2"/><circle cx="12" cy="15.5" r="2.8"/><circle cx="12" cy="7.5" r="1.4"/><path d="M4.5 9.5a5 5 0 0 0 0 5M19.5 9.5a5 5 0 0 1 0 5"/></symbol>
+  <symbol id="i-laser" viewBox="0 0 24 24"><rect x="2" y="16.5" width="6" height="5" rx="1.2"/><path d="M7 17.5 21 4M7 18.5l15-6M6 16.5l8-14"/></symbol>
+  <symbol id="i-estrobo" viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6.2L13.5 2Z"/></symbol>
+  <symbol id="i-humo" viewBox="0 0 24 24"><path d="M6.5 14.5h10a3.5 3.5 0 0 0 .3-7A5 5 0 0 0 7 8a3.3 3.3 0 0 0-.5 6.5Z"/><path d="M5 18h8M9 21h9M15.5 18h3"/></symbol>
+  <symbol id="i-faro" viewBox="0 0 24 24"><path d="M4 3.5h7l1.5 4h-10L4 3.5Z"/><path d="M3 7.5v2.5a4.5 4.5 0 0 0 9 0V7.5"/><path d="M9 15l4 6.5M12 13.5l7 6M5.5 15.5 6 21.5"/></symbol>
+  <symbol id="i-gente" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.8 14.2A5 5 0 0 1 21 19"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H10l-5 4v-4H4z"/><path d="M8 10h8M8 13h5"/></symbol>
+  <symbol id="i-precio" viewBox="0 0 24 24"><path d="M3 12.2V4h8.2l9.8 9.8-8.2 8.2L3 12.2Z"/><circle cx="7.6" cy="8.4" r="1.4"/></symbol>
+  <symbol id="i-chispa" viewBox="0 0 24 24"><path d="M12 2.5l1.9 7.6 7.6 1.9-7.6 1.9-1.9 7.6-1.9-7.6-7.6-1.9 7.6-1.9z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.2 7-11.5a7 7 0 0 0-14 0c0 5.3 7 11.5 7 11.5Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.5" cy="16" r="2.6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-disco" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3"/><path d="M12 2.5a9.5 9.5 0 0 1 9.5 9.5"/></symbol>
+  <symbol id="i-copa" viewBox="0 0 24 24"><path d="M6 3h12l-1 6.5a5 5 0 0 1-10 0z"/><path d="M12 14.5V21M8 21h8M5.5 6.5h13"/></symbol>
 </svg>
 
-<nav class="nav" aria-label="Principal">
-  <div class="wrap">
-    <a class="logo" href="../">OTRO JOSH</a>
-    <a class="meta" href="#cotizar">Cotizar ↓</a>
+<header class="hero" id="top">
+  <div class="grano"></div>
+  <nav class="nav" aria-label="Principal">
+    <div class="wrap">
+      <a class="logo" href="../"><i aria-hidden="true"></i>OTRO JOSH</a>
+      <a class="nav__c" href="#cotizar"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Cotizar</a>
+    </div>
+  </nav>
+  <div class="wrap hero__in">
+    <div>
+      <p class="tag rv"><svg class="ico" aria-hidden="true"><use href="#i-disco"/></svg><span class="meta">DJ sets · CDMX</span></p>
+      <h1 class="h1 rv">Tú pones el plan, <em>yo la música.</em></h1>
+      <p class="lead rv">Cumpleaños, fiestas privadas, rooftops y bares. Llego con sonido, luces, láser y humo para que cualquier lugar se sienta como club.</p>
+      <div class="acts rv">
+        <a class="btn btn--or" href="https://ig.me/m/otro_josh" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Cotizar por Instagram</a>
+        <a class="btn" href="https://www.youtube.com/watch?v=NOBec6pyMZ8" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Ver un set</a>
+      </div>
+      <ul class="chips rv" aria-label="Lo que incluye">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-bocina"/></svg>Sonido</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-laser"/></svg>Láser</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-estrobo"/></svg>Luces</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-humo"/></svg>Humo</li>
+      </ul>
+    </div>
+    <div class="tri" aria-label="Fragmentos de un set en vivo">
+      <div class="sello" aria-hidden="true"><span><b>+100</b>personas</span></div>
+      <figure class="rv"><video muted loop playsinline preload="none" poster="../assets/eventos/set-b.jpg"><source src="../assets/eventos/set-b.mp4" type="video/mp4"></video><figcaption><span class="vivo"></span>En vivo</figcaption></figure>
+      <figure class="rv"><video muted loop playsinline preload="metadata" poster="../assets/eventos/set-poster.jpg" aria-label="La gente con los brazos arriba frente a la cabina."><source src="../assets/eventos/set-loop.mp4" type="video/mp4"></video><figcaption><span class="vivo"></span>Mi cumple</figcaption></figure>
+      <figure class="rv"><video muted loop playsinline preload="none" poster="../assets/eventos/set-c.jpg"><source src="../assets/eventos/set-c.mp4" type="video/mp4"></video><figcaption><span class="vivo"></span>Cabina</figcaption></figure>
+    </div>
   </div>
-</nav>
+</header>
+
+<div class="cinta" aria-hidden="true">
+  <div class="cinta__t">
+    <span>Cumpleaños <svg class="ico"><use href="#i-chispa"/></svg> Fiestas privadas <svg class="ico"><use href="#i-chispa"/></svg> Rooftops <svg class="ico"><use href="#i-chispa"/></svg> Bares <svg class="ico"><use href="#i-chispa"/></svg> DJ sets <svg class="ico"><use href="#i-chispa"/></svg></span>
+    <span>Cumpleaños <svg class="ico"><use href="#i-chispa"/></svg> Fiestas privadas <svg class="ico"><use href="#i-chispa"/></svg> Rooftops <svg class="ico"><use href="#i-chispa"/></svg> Bares <svg class="ico"><use href="#i-chispa"/></svg> DJ sets <svg class="ico"><use href="#i-chispa"/></svg></span>
+  </div>
+</div>
 
 <main>
-  <header class="hero" id="top">
-    <div>
-      <p class="lab rv"><span class="dot" aria-hidden="true"></span><span class="meta">DJ sets · CDMX</span></p>
-      <h1 class="h1 rv">Tú pones el plan, yo la música.</h1>
-      <p class="sub rv">Toco en cumpleaños, fiestas privadas, rooftops y bares. Llevo el sonido, las luces y el humo: tú solo invitas.</p>
-      <div class="acts rv">
-        <a class="btn btn--on" href="https://ig.me/m/otro_josh" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Cotizar por Instagram</a>
-        <a class="btn" href="https://www.youtube.com/watch?v=NOBec6pyMZ8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Ver un set ↗</a>
-      </div>
-    </div>
-    <figure class="hero__v rv">
-      <video id="v" muted loop playsinline preload="metadata" poster="../assets/eventos/set-poster.jpg" aria-label="Fragmento de un set en vivo: la gente con los brazos arriba frente a la cabina."><source src="../assets/eventos/set-loop.mp4" type="video/mp4"></video>
-      <figcaption class="meta">En vivo · mi cumpleaños</figcaption>
-    </figure>
-  </header>
-
   <section class="sec" id="experiencia">
     <div class="wrap">
-      <div class="exp">
+      <div class="head">
         <div>
-          <p class="meta rv">La experiencia</p>
-          <h2 class="h2 rv">No es solo poner música. Es armar la noche.</h2>
+          <p class="tag rv"><svg class="ico" aria-hidden="true"><use href="#i-chispa"/></svg><span class="meta">La experiencia</span></p>
+          <h2 class="h2 rv">No es solo poner música. <em>Es armar la noche.</em></h2>
         </div>
-        <div>
-          <p class="sub rv">Antes del evento platicamos qué quieren que suene. Ya en la fiesta, el láser, las luces y el humo hacen que cualquier lugar se sienta como club.</p>
-          <p class="num rv"><b>+100</b><span class="meta">personas en mi<br>último cumpleaños</span></p>
-        </div>
+        <p class="lead rv">Antes del evento platicamos qué quieren que suene. Ya en la fiesta, el láser, las luces y el humo hacen el resto.</p>
       </div>
-      <div class="gal">
-        <figure class="rv"><img src="../assets/eventos/escenario.jpg" alt="Josh en el escenario con un corazón de luces detrás." loading="lazy" width="720" height="1280" style="object-position:40% 45%"></figure>
-        <figure class="rv"><img src="../assets/eventos/gente.jpg" alt="Gente bailando en un rooftop de noche." loading="lazy" width="720" height="1280"></figure>
-        <figure class="rv"><img src="../assets/eventos/rooftop.jpg" alt="La controladora lista en un rooftop al atardecer." loading="lazy" width="900" height="1600" style="object-position:60% 70%"></figure>
-        <figure class="rv"><img src="../assets/eventos/manos.jpg" alt="Manos haciendo un corazón frente a la pantalla." loading="lazy" width="640" height="1136"></figure>
+
+      <div class="cifras">
+        <div class="cifra cifra--or rv"><svg class="ico" aria-hidden="true"><use href="#i-gente"/></svg><b><span data-n="100">+100</span></b><p>personas en mi último cumpleaños</p></div>
+        <div class="cifra rv"><svg class="ico" aria-hidden="true"><use href="#i-humo"/></svg><b><span data-n="1000">1000</span><small>W</small></b><p>de luces en la máquina de humo</p></div>
+        <div class="cifra rv"><svg class="ico" aria-hidden="true"><use href="#i-laser"/></svg><b><span data-n="2">2</span></b><p>salidas de láser para pintar el techo</p></div>
+        <div class="cifra rv"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><b><span data-n="77">77</span><small>min</small></b><p>de set en vivo, completo en YouTube</p></div>
       </div>
+
+      <div class="bento">
+        <figure class="b1 rv"><img src="../assets/eventos/escenario.jpg" alt="Josh en el escenario con un corazón de luces detrás." loading="lazy" width="720" height="1280" style="object-position:40% 45%"><figcaption><svg class="ico" aria-hidden="true"><use href="#i-disco"/></svg>En el escenario</figcaption></figure>
+        <figure class="b2 rv"><img src="../assets/eventos/gente.jpg" alt="Gente bailando en un rooftop de noche." loading="lazy" width="720" height="1280" style="object-position:50% 70%"><figcaption><svg class="ico" aria-hidden="true"><use href="#i-gente"/></svg>La pista</figcaption></figure>
+        <figure class="b3 rv"><img src="../assets/eventos/rooftop.jpg" alt="La controladora lista en un rooftop al atardecer." loading="lazy" width="900" height="1600" style="object-position:60% 70%"><figcaption><svg class="ico" aria-hidden="true"><use href="#i-ctrl"/></svg>Rooftop al atardecer</figcaption></figure>
+        <figure class="b4 rv"><img src="../assets/eventos/manos.jpg" alt="Manos haciendo un corazón frente a la pantalla." loading="lazy" width="640" height="1136" style="object-position:50% 40%"><figcaption><svg class="ico" aria-hidden="true"><use href="#i-chispa"/></svg>Las visuales</figcaption></figure>
+      </div>
+      <div class="cita rv"><svg class="ico" aria-hidden="true"><use href="#i-copa"/></svg><p>Tu fiesta, pero con <span class="or">ambiente de club.</span></p></div>
     </div>
   </section>
 
-  <section class="sec" id="equipo">
-    <div class="wrap dos">
-      <div>
-        <p class="meta rv">El equipo</p>
-        <h2 class="h2 rv">Llevo todo.</h2>
-        <ul class="lst rv">
-          <li><span class="meta">Sonido</span><span><b>Controladora FLX4</b><small>Bocina Bose L1 Compact</small></span></li>
-          <li><span class="meta">Luces</span><span><b>Láser de doble salida</b><small>Estrobo y faros</small></span></li>
-          <li><span class="meta">Humo</span><span><b>Máquina de humo</b><small>Con luces de 1000 W</small></span></li>
-        </ul>
-      </div>
-      <div id="cotizar">
-        <p class="meta rv">Cotizaciones</p>
-        <h2 class="h2 rv">Mándame mensaje.</h2>
-        <ul class="lst rv">
-          <li><span class="meta">01</span><b>Fecha y horario</b></li>
-          <li><span class="meta">02</span><b>Lugar</b></li>
-          <li><span class="meta">03</span><b>Cuántas personas</b></li>
-          <li><span class="meta">04</span><b>Qué quieren que suene</b></li>
-        </ul>
-        <div class="acts rv"><a class="btn btn--on" href="https://ig.me/m/otro_josh" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Escribir por Instagram</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec fin">
+  <section class="sec sec--alt" id="equipo">
     <div class="wrap">
-      <p class="lab rv"><span class="dot" aria-hidden="true"></span><span class="meta">¿Tienes fecha?</span></p>
-      <p class="h1 rv">Hagamos tu fiesta.</p>
-      <div class="acts rv">
-        <a class="btn btn--on" href="https://ig.me/m/otro_josh" target="_blank" rel="noopener">Cotizar ↗</a>
-        <a class="btn" href="../">Mi música →</a>
+      <div class="head">
+        <div>
+          <p class="tag rv"><svg class="ico" aria-hidden="true"><use href="#i-bocina"/></svg><span class="meta">El equipo</span></p>
+          <h2 class="h2 rv">Llevo <em>todo.</em></h2>
+        </div>
+        <p class="lead rv">Tú pones el lugar. Yo llego con la cabina, el sonido y las luces listos para montar.</p>
+      </div>
+      <div class="eq">
+        <article class="item item--top rv">
+          <div class="item__i"><svg class="ico" aria-hidden="true"><use href="#i-ctrl"/></svg></div>
+          <div><span class="meta">Cabina</span><h3>Controladora FLX4</h3><p>Dos decks, efectos y pads para mezclar en vivo.</p></div>
+        </article>
+        <article class="item rv">
+          <div class="item__i"><svg class="ico" aria-hidden="true"><use href="#i-bocina"/></svg></div>
+          <span class="meta">Sonido</span><h3>Bose L1 Compact</h3><p>Bocina de columna que llena el lugar.</p>
+        </article>
+        <article class="item rv">
+          <div class="item__i"><svg class="ico" aria-hidden="true"><use href="#i-laser"/></svg></div>
+          <span class="meta">Luces</span><h3>Láser de doble salida</h3><p>Rayos que cruzan todo el techo.</p>
+        </article>
+        <article class="item rv">
+          <div class="item__i"><svg class="ico" aria-hidden="true"><use href="#i-estrobo"/></svg></div>
+          <span class="meta">Luces</span><h3>Estrobo</h3><p>Para cuando cae el drop.</p>
+        </article>
+        <article class="item rv">
+          <div class="item__i"><svg class="ico" aria-hidden="true"><use href="#i-humo"/></svg></div>
+          <span class="meta">Efectos</span><h3>Máquina de humo</h3><p>Con luces de 1000 W.</p>
+        </article>
+        <article class="item rv">
+          <div class="item__i"><svg class="ico" aria-hidden="true"><use href="#i-faro"/></svg></div>
+          <span class="meta">Luces</span><h3>Faros</h3><p>Color en la pista y en la cabina.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="como">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="tag rv"><svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg><span class="meta">Cómo funciona</span></p>
+          <h2 class="h2 rv">Tres pasos y <em>a bailar.</em></h2>
+        </div>
+      </div>
+      <div class="pasos">
+        <div class="paso rv"><span class="paso__n">01</span><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><h3>Me escribes</h3><p>Por Instagram, con la fecha, el lugar y cuántos van.</p></div>
+        <div class="paso rv"><span class="paso__n">02</span><svg class="ico" aria-hidden="true"><use href="#i-precio"/></svg><h3>Te cotizo</h3><p>Te mando el precio y lo que incluye.</p></div>
+        <div class="paso rv"><span class="paso__n">03</span><svg class="ico" aria-hidden="true"><use href="#i-chispa"/></svg><h3>Armamos la noche</h3><p>Llego, monto el equipo y empieza la fiesta.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cotizar" style="padding-top:0">
+    <div class="wrap">
+      <div class="fin rv">
+        <p class="meta">¿Tienes fecha?</p>
+        <p class="h1">Hagamos <em>tu fiesta.</em></p>
+        <ul class="datos" aria-label="Para cotizar, mándame">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Fecha y horario</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Lugar</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-gente"/></svg>Cuántas personas</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-nota"/></svg>Qué quieren que suene</li>
+        </ul>
+        <div class="acts">
+          <a class="btn btn--dk" href="https://ig.me/m/otro_josh" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Cotizar por Instagram</a>
+          <a class="btn btn--ln" href="https://www.youtube.com/watch?v=NOBec6pyMZ8" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Ver un set</a>
+        </div>
       </div>
     </div>
   </section>
@@ -201,29 +382,48 @@ html.reduce .bar{transition:none}
 
 <footer>
   <div class="wrap foot">
-    <a class="meta" href="../">← OTRO JOSH</a>
-    <span class="meta">Instagram · <a href="https://www.instagram.com/otro_josh/" target="_blank" rel="noopener">@otro_josh</a></span>
+    <a class="logo" href="../"><i aria-hidden="true"></i>OTRO JOSH</a>
+    <span class="meta"><a href="../">Mi música</a> · <a href="https://www.instagram.com/otro_josh/" target="_blank" rel="noopener">@otro_josh</a> · <a href="https://www.youtube.com/@OtroJosh" target="_blank" rel="noopener">YouTube</a></span>
   </div>
 </footer>
 
-<div class="bar" id="bar"><a class="btn btn--on" href="https://ig.me/m/otro_josh" target="_blank" rel="noopener" tabindex="-1"><svg aria-hidden="true"><use href="#i-ig"/></svg>Cotizar por Instagram</a></div>
+<div class="bar" id="bar"><a class="btn btn--or" href="https://ig.me/m/otro_josh" target="_blank" rel="noopener" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>Cotizar por Instagram</a></div>
 
 <script>
 (function () {
   var root = document.documentElement, reduce = root.classList.contains("reduce"), IO = "IntersectionObserver" in window;
+
+  // Aparecer
   var rv = document.querySelectorAll(".rv");
   if (IO && !reduce) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
     rv.forEach(function (el) { io.observe(el); });
   } else rv.forEach(function (el) { el.classList.add("in"); });
 
-  // El loop del set: solo corre cuando se ve.
-  var v = document.getElementById("v");
-  if (v && IO && !reduce) new IntersectionObserver(function (es) {
-    if (es[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
-  }, { threshold: .2 }).observe(v);
+  // Los tres videos del set: corren solo cuando se ven.
+  var tri = document.querySelector(".tri");
+  if (tri && IO && !reduce) {
+    var vs = tri.querySelectorAll("video");
+    new IntersectionObserver(function (es) {
+      vs.forEach(function (v) {
+        if (es[0].isIntersecting) { v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+      });
+    }, { threshold: .15 }).observe(tri);
+  }
 
-  // Botón fijo en cel: aparece al pasar el inicio y se esconde cuando ya se ve el de cotizar.
+  // Cifras que cuentan
+  if (IO && !reduce) {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; cio.unobserve(e.target);
+        var el = e.target, n = +el.dataset.n, pre = el.textContent.charAt(0) === "+" ? "+" : "", t0 = performance.now(), d = 1300;
+        (function f(t) { var k = Math.min(1, Math.max(0, (t - t0) / d)), v = Math.round(n * (1 - Math.pow(1 - k, 3))); el.textContent = pre + v; if (k < 1) requestAnimationFrame(f); })(t0);
+      });
+    }, { threshold: .6 });
+    document.querySelectorAll("[data-n]").forEach(function (c) { cio.observe(c); });
+  }
+
+  // Botón fijo en cel
   var bar = document.getElementById("bar"), top = document.getElementById("top"), cot = document.getElementById("cotizar");
   if (bar && IO) {
     var pasado = false, viendo = false, pinta = function () { var on = pasado && !viendo; bar.classList.toggle("on", on); bar.firstElementChild.tabIndex = on ? 0 : -1; };
