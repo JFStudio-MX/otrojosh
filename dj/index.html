@@ -78,6 +78,9 @@ a{color:inherit}
 
 /* HERO */
 .hero{position:relative;overflow:hidden;isolation:isolate}
+.hero__fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:.9;transform:scale(1.35);pointer-events:none}
+.hero::after{box-shadow:none}
+.hero{background:linear-gradient(180deg,rgba(14,8,5,.35),rgba(14,8,5,.15) 45%,rgba(14,8,5,.6))}
 .hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:min(1100px,120vw);height:min(1100px,120vw);z-index:-2;
   background:radial-gradient(closest-side,rgba(255,107,26,.38),rgba(255,107,26,.10) 55%,transparent 72%)}
 .hero::after{content:"";position:absolute;inset:auto auto -30% -20%;width:900px;height:900px;z-index:-2;
@@ -244,6 +247,7 @@ html.reduce .bar{transition:none}
 </svg>
 
 <header class="hero" id="top">
+  <video class="hero__fondo" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"><source src="../assets/eventos/trailer-fondo.mp4" type="video/mp4"></video>
   <div class="grano"></div>
   <nav class="nav" aria-label="Principal">
     <div class="wrap">
@@ -417,6 +421,9 @@ html.reduce .bar{transition:none}
     }, { threshold: .2 });
     vids.forEach(function (v) { vio.observe(v); });
   }
+
+  var fondo = document.querySelector(".hero__fondo");
+  if (fondo && reduce) { fondo.removeAttribute("autoplay"); fondo.pause(); }
 
   // Botón de sonido del tráiler
   var tr = document.getElementById("trailer"), sb = document.querySelector(".sonido");
