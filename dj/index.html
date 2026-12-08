@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="../assets/eventos/v-pista.jpg">
+<link rel="preload" as="image" href="../assets/eventos/trailer.jpg">
 <style>
 :root{
   --bg:#0A0605; --bg2:#120A07; --card:#150C08; --ink:#F6EFE9; --soft:#D9CEC6; --dim:#A3958B; --mute:#6E625A;
@@ -95,6 +95,11 @@ a{color:inherit}
 .tri figure:nth-of-type(2){transform:translateY(-26px);box-shadow:0 40px 90px rgba(255,107,26,.32),0 0 0 2px var(--or)}
 .tri figure:nth-of-type(3){transform:translateY(48px) rotate(3deg)}
 .tri video{width:100%;aspect-ratio:9/16;object-fit:cover}
+.tri--uno{grid-template-columns:minmax(0,1fr);max-width:400px;margin-inline:auto;width:100%}
+.tri--uno figure:nth-of-type(1){transform:none;box-shadow:0 40px 90px rgba(255,107,26,.32),0 0 0 2px var(--or)}
+.sonido{position:absolute;bottom:12px;right:12px;z-index:2;display:flex;align-items:center;gap:7px;padding:9px 13px;border:0;border-radius:999px;background:var(--or);color:#140A05;font:700 11px/1 var(--f-m);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.sonido .ico{width:15px;height:15px}
+.sonido[aria-pressed="true"]{background:rgba(20,10,5,.75);color:#fff;box-shadow:0 0 0 1px rgba(255,165,82,.4)}
 .tri figcaption{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:7px;font:600 10px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:#fff}
 .vivo{width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(255,107,26,.25);flex:none}
 .js:not(.reduce) .vivo{animation:pulso 1.6s ease-in-out infinite}
@@ -141,8 +146,8 @@ a{color:inherit}
 /* galería bento */
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,230px);gap:clamp(10px,1.4vw,18px);margin-top:clamp(18px,2vw,26px)}
 .bento figure{position:relative;border-radius:20px;overflow:hidden;background:#1A0E09}
-.bento img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.bento figure:hover img{transform:scale(1.04)}
+.bento img,.bento video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.bento figure:hover img,.bento figure:hover video{transform:scale(1.04)}
 .bento figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,6,5,.78))}
 .bento figcaption{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;display:flex;align-items:center;gap:8px;font:600 11px/1.2 var(--f-m);letter-spacing:.12em;text-transform:uppercase}
 .bento figcaption .ico{width:16px;height:16px;color:var(--or)}
@@ -262,11 +267,11 @@ html.reduce .bar{transition:none}
         <li><svg class="ico" aria-hidden="true"><use href="#i-humo"/></svg>Humo</li>
       </ul>
     </div>
-    <div class="tri" aria-label="Fragmentos de un set en vivo">
+    <div class="tri tri--uno" aria-label="Tráiler de un set en vivo">
       <div class="sello" aria-hidden="true"><span><b>+100</b>personas</span></div>
-      <figure class="rv"><video muted loop playsinline preload="none" poster="../assets/eventos/v-humo.jpg"><source src="../assets/eventos/v-humo.mp4" type="video/mp4"></video><figcaption><span class="vivo"></span>Humo</figcaption></figure>
-      <figure class="rv"><video muted loop playsinline preload="metadata" poster="../assets/eventos/v-pista.jpg" aria-label="La gente bailando bajo el láser."><source src="../assets/eventos/v-pista.mp4" type="video/mp4"></video><figcaption><span class="vivo"></span>La pista</figcaption></figure>
-      <figure class="rv"><video muted loop playsinline preload="none" poster="../assets/eventos/v-cabina.jpg"><source src="../assets/eventos/v-cabina.mp4" type="video/mp4"></video><figcaption><span class="vivo"></span>Cabina</figcaption></figure>
+      <figure class="rv"><video id="trailer" muted loop playsinline preload="metadata" poster="../assets/eventos/trailer.jpg" aria-label="Tráiler: Josh tocando, humo, láser y la gente bailando."><source src="../assets/eventos/trailer.mp4" type="video/mp4"></video>
+        <button class="sonido" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-bocina"/></svg><span>Activar sonido</span></button>
+        <figcaption><span class="vivo"></span>En vivo</figcaption></figure>
     </div>
   </div>
 </header>
@@ -297,10 +302,10 @@ html.reduce .bar{transition:none}
       </div>
 
       <div class="bento">
-        <figure class="b1 rv"><img src="../assets/eventos/f-humo.jpg" alt="Josh en la controladora con una columna de humo rosa detrás." loading="lazy" width="900" height="1600" style="object-position:50% 45%"><figcaption><svg class="ico" aria-hidden="true"><use href="#i-humo"/></svg>Humo y luces</figcaption></figure>
-        <figure class="b2 rv"><img src="../assets/eventos/f-rooftop.jpg" alt="Humo rojo y luces en un rooftop de noche, con la ciudad atrás." loading="lazy" width="1400" height="788"><figcaption><svg class="ico" aria-hidden="true"><use href="#i-faro"/></svg>Rooftop</figcaption></figure>
-        <figure class="b3 rv"><img src="../assets/eventos/f-cabina.jpg" alt="Josh con sombrero en la controladora, con el láser encendido." loading="lazy" width="900" height="1600" style="object-position:50% 40%"><figcaption><svg class="ico" aria-hidden="true"><use href="#i-ctrl"/></svg>En la cabina</figcaption></figure>
-        <figure class="b4 rv"><img src="../assets/eventos/f-laser.jpg" alt="Líneas de láser y humo sobre la pista." loading="lazy" width="1400" height="788"><figcaption><svg class="ico" aria-hidden="true"><use href="#i-laser"/></svg>Láser en la pista</figcaption></figure>
+        <figure class="b1 rv"><video class="gif" muted loop playsinline preload="none" poster="../assets/eventos/g-humo.jpg" aria-label="Josh en la controladora con una columna de humo detrás."><source src="../assets/eventos/g-humo.mp4" type="video/mp4"></video><figcaption><svg class="ico" aria-hidden="true"><use href="#i-humo"/></svg>Humo y luces</figcaption></figure>
+        <figure class="b2 rv"><video class="gif" muted loop playsinline preload="none" poster="../assets/eventos/g-rooftop.jpg" aria-label="Josh cantando con micrófono en un rooftop de noche."><source src="../assets/eventos/g-rooftop.mp4" type="video/mp4"></video><figcaption><svg class="ico" aria-hidden="true"><use href="#i-faro"/></svg>Rooftop</figcaption></figure>
+        <figure class="b3 rv"><video class="gif" muted loop playsinline preload="none" poster="../assets/eventos/g-cabina.jpg" aria-label="Josh con sombrero en la controladora, con el láser encendido."><source src="../assets/eventos/g-cabina.mp4" type="video/mp4"></video><figcaption><svg class="ico" aria-hidden="true"><use href="#i-ctrl"/></svg>En la cabina</figcaption></figure>
+        <figure class="b4 rv"><video class="gif" muted loop playsinline preload="none" poster="../assets/eventos/g-pista.jpg" aria-label="La gente bailando en la pista."><source src="../assets/eventos/g-pista.mp4" type="video/mp4"></video><figcaption><svg class="ico" aria-hidden="true"><use href="#i-laser"/></svg>La pista</figcaption></figure>
       </div>
       <div class="cita rv"><svg class="ico" aria-hidden="true"><use href="#i-copa"/></svg><p>Tu fiesta, pero con <span class="or">ambiente de club.</span></p></div>
     </div>
@@ -400,16 +405,28 @@ html.reduce .bar{transition:none}
     rv.forEach(function (el) { io.observe(el); });
   } else rv.forEach(function (el) { el.classList.add("in"); });
 
-  // Los tres videos del set: corren solo cuando se ven.
-  var tri = document.querySelector(".tri");
-  if (tri && IO && !reduce) {
-    var vs = tri.querySelectorAll("video");
-    new IntersectionObserver(function (es) {
-      vs.forEach(function (v) {
-        if (es[0].isIntersecting) { v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+  // Tráiler y clips en loop: corren solo cuando se ven.
+  var juega = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+  var vids = document.querySelectorAll(".tri video, video.gif");
+  if (IO) {
+    var vio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting && (!reduce || v.id === "trailer" && !v.muted)) { v.preload = "auto"; juega(v); } else if (!e.isIntersecting) v.pause();
       });
-    }, { threshold: .15 }).observe(tri);
+    }, { threshold: .2 });
+    vids.forEach(function (v) { vio.observe(v); });
   }
+
+  // Botón de sonido del tráiler
+  var tr = document.getElementById("trailer"), sb = document.querySelector(".sonido");
+  if (tr && sb) sb.addEventListener("click", function () {
+    var on = tr.muted;
+    tr.muted = !on;
+    if (on) { tr.currentTime = 0; juega(tr); }
+    sb.setAttribute("aria-pressed", on ? "true" : "false");
+    sb.lastElementChild.textContent = on ? "Silenciar" : "Activar sonido";
+  });
 
   // Cifras que cuentan
   if (IO && !reduce) {
