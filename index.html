@@ -249,6 +249,15 @@ a.lp__cov:hover img{transform:scale(1.02)}
 .lead{margin:22px 0 0;font:400 clamp(24px,2.7vw,36px)/1.18 var(--f-t);letter-spacing:-.01em}
 .bio p.txt{color:var(--soft);max-width:52ch}
 @media (max-width:760px){.bio{grid-template-columns:1fr}.bio img{max-width:420px}}
+/* Eventos (DJ sets) */
+.ev{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center}
+.ev__num{display:flex;align-items:flex-end;gap:18px;margin:36px 0 0}
+.ev__num b{font:900 clamp(56px,7vw,96px)/.8 var(--f-d);font-stretch:125%;letter-spacing:-.02em}
+.ev__num .meta{line-height:1.6}
+.ev__vid{position:relative;margin:0;justify-self:end;width:min(100%,400px)}
+.ev__vid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:4px;background:#0B0D10}
+.ev__vid figcaption{margin-top:12px}
+@media (max-width:860px){.ev{grid-template-columns:1fr}.ev__vid{justify-self:start}}
 
 footer{border-top:1px solid var(--line);padding:64px 0 calc(48px + env(safe-area-inset-bottom));overflow:hidden}
 .foot__big{margin:0 0 48px;font:900 min(calc((100vw - 2*var(--gut)) / 7.7),160px)/.8 var(--f-d);font-stretch:125%;letter-spacing:-.02em;color:#12151A;white-space:nowrap}
@@ -378,6 +387,7 @@ html.reduce .aih__bg img{animation:none}
       <a href="#afterimage">AFTERIMAGE</a>
       <a href="#discos">Discos</a>
       <a href="#videos">Videos</a>
+      <a href="#eventos">Eventos</a>
       <a href="#bio">Bio</a>
     </div>
   </nav>
@@ -536,6 +546,27 @@ html.reduce .aih__bg img{animation:none}
     </div>
   </section>
 
+  <!-- ============ EVENTOS ============ -->
+  <section class="sec" id="eventos">
+    <div class="wrap">
+      <div class="ev">
+        <div>
+          <p class="lab rv"><span class="dot" aria-hidden="true"></span><span class="meta">DJ sets · eventos</span></p>
+          <h2 class="h2 rv">También toco en eventos.</h2>
+          <p class="sec__sub rv">No es solo poner música: es armar la noche. Cumpleaños, fiestas privadas, rooftops y bares. Yo llevo el sonido, las luces, el láser y el humo.</p>
+          <p class="ev__num rv"><b>+100</b><span class="meta">personas en mi cumpleaños.<br>El set completo está en YouTube.</span></p>
+          <div class="acts rv">
+            <a class="btn btn--on" href="https://ig.me/m/otro_josh" target="_blank" rel="noopener">Cotizar por Instagram ↗</a>
+            <a class="btn" href="dj/">Ver fotos y equipo →</a>
+          </div>
+        </div>
+        <figure class="ev__vid rv">
+          <video id="evV" muted loop playsinline preload="none" poster="assets/eventos/set-poster.jpg" aria-label="Fragmento del set en vivo de mi cumpleaños"><source src="assets/eventos/set-loop.mp4" type="video/mp4"></video>
+          <figcaption class="meta">Mi cumpleaños · en vivo</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
   <!-- ============ BIO ============ -->
   <section class="sec" id="bio">
     <div class="wrap bio">
@@ -1348,6 +1379,12 @@ new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; if (heroVis
 if ("ResizeObserver" in window) new ResizeObserver(() => medir()).observe(cv); else addEventListener("resize", medir);
 
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" }) : null;
+/* Loop del set en Eventos: solo corre cuando se ve, y nunca con movimiento reducido. */
+(function () {
+  var v = document.getElementById("evV"); if (!v || !("IntersectionObserver" in window)) return;
+  if (document.documentElement.classList.contains("reduce")) return;
+  new IntersectionObserver(function (es) { if (es[0].isIntersecting) { v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }, { threshold: .25 }).observe(v);
+})();
 function observar() { $$(".rv:not(.in)").forEach(el => io ? io.observe(el) : el.classList.add("in")); }
 
 function horaCDMX() {
